@@ -1,0 +1,12 @@
+test_boundary (test_engine.Tests.test_boundary) ... ok
+test_challenge (test_engine.Tests.test_challenge) ... ok
+test_hold (test_engine.Tests.test_hold) ... ok
+test_ledger_persists (test_engine.Tests.test_ledger_persists) ... ok
+test_no_unsupported_buy (test_engine.Tests.test_no_unsupported_buy) ... ok
+test_old_rollback (test_engine.Tests.test_old_rollback) ... ok
+test_rollback (test_engine.Tests.test_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""KXBTC15M Command Center — read-only market intelligence monitor.
+
+Public market-data GETs only. No Kalshi account/auth/order endpoints.
+No order placement, balance, bankroll, position sizing, or invented probability.
+Standard library only; Python 3.10+ recommended.
+"""
+from __future__ import annotations
+import json, os, sqlite3, threading, time, urllib.parse, urllib.request, urllib.error
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from collections import deque
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+LOGS = ROOT / "logs"
+DATA.mkdir(exist_ok=True); LOGS.mkdir(exist_ok=True)
+DB_PATH = Path(os.getenv("KXBTC_DB", str(DATA / "kxbtc_history.sqlite3")))
+BASE = "https://api.elections.kalshi.com/trade-api/v2"
+SERIES = "KXBTC15M"
+COINBASE = "https://api.exchange.coinbase.com/products/BTC-USD/ticker"
+POLL_SECONDS = max(5, int(os.getenv("POLL_SECONDS", "5")))
+HTTP_HOST = os.getenv("DASHBOARD_HOST", "127.0.0.1")
+HTTP_PORT = int(os.getenv("DASHBOARD_PORT", "8765"))
+NTFY_TOPIC = os.getenv("NTFY_TOPIC", "rj-kalshi-05cea6cd6089").strip()
+NTFY_ENABLED = os.getenv("NTFY_ENABLED", "0").lower() in ("1", "true", "yes")
+DISCORD_WEBHOOK = os.getenv("DISCORD_WEBHOOK", "").strip()
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+USER_AGENT = "KXBTC15M-CommandCenter/1.0 (public market data; read-only)"
+lock = threading.RLock()
+latest = {"status":"starting", "updated_at":None, "market":None, "book":None, "spot":None, "features":{}, "events":[], "errors":[]}
+price_history = deque(maxlen=240)
+last_market_fetch = 0.0
+cached_market = None
+last_alert_at = {}
+
+
+def utc_now(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
+def log(msg):
+    line=f"{utc_now()} {msg}"
+    print(line, flush=True)
+    with (LOGS/"engine.log").open("a", encoding="utf-8") as f: f.write(line+"\n")
+
+
+def db():
+    c=sqlite3.connect(DB_PATH, timeout=10)
+    c.execute("PRAGMA journal_mode=WAL")
+    c.execute("PRAGMA synchronous=NORMAL")
+    return c
+
+
+def init_db():
+    with db() as c:
+        c.execute("""CREATE TABLE IF NOT EXISTS snapshots(
+            id INTEGER PRIMARY KEY, ts REAL NOT NULL, ticker TEXT NOT NULL,
+            seconds_left REAL, yes_bid REAL, yes_ask REAL, no_bid REAL, no_ask REAL,
+            yes_spread REAL, no_spread REAL, yes_depth5 REAL, no_depth5 REAL,
+            imbalance REAL, spot_usd REAL, spot_source TEXT, status TEXT NOT NULL)""")
+        c.execute("CREATE INDEX IF NOT EXISTS idx_snap_ticker_ts ON snapshots(ticker,ts)")
+        c.execute("""CREATE TABLE IF NOT EXISTS events(
+            id INTEGER PRIMARY KEY, ts REAL NOT NULL, ticker TEXT, severity TEXT,
+            event_type TEXT, message TEXT, payload_json TEXT)""")
+
+
+def request_json(url, params=None, timeout=8):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req=urllib.request.Request(url, headers={"User-Agent":USER_AGENT,"Accept":"application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def parse_ts(v):
+    if isinstance(v,(int,float)): return float(v)
+    return datetime.fromisoformat(str(v).replace("Z","+00:00")).timestamp()
+
+
+def get_market(force=False):
+    global last_market_fetch,cached_market
+    now=time.time()
+    if not force and cached_market and now-last_market_fetch<15 and now<cached_market["_close_ts"]:
+        return cached_market
+    payload=request_json(BASE+"/markets", {"series_ticker":SERIES,"status":"open","limit":100})
+    candidates=[]
+    for m in payload.get("markets",[]):
+        try:
+            op=parse_ts(m["open_time"]); cl=parse_ts(m["close_time"])
+            if op<=now<cl:
+                m["_open_ts"]=op; m["_close_ts"]=cl; candidates.append(m)
+        except (KeyError,TypeError,ValueError): pass
+    cached_market=min(candidates,key=lambda x:x["_close_ts"]) if candidates else None
+    last_market_fetch=now
+    return cached_market
+
+
+def parse_levels(raw, cents=False):
+    out=[]
+    for p in raw or []:
+        try:
+            price=float(p[0]); qty=float(p[1])
+            if cents: price/=100.0
+            if 0<price<1 and qty>0: out.append((price,qty))
+        except (ValueError,TypeError,IndexError): pass
+    return out
+
+
+def get_book(ticker):
+    safe=urllib.parse.quote(ticker,safe="")
+    payload=request_json(BASE+f"/markets/{safe}/orderbook")
+    ob=payload.get("orderbook_fp") or payload.get("orderbook") or {}
+    cents=False
+    y=ob.get("yes_dollars"); n=ob.get("no_dollars")
+    if y is None: y=ob.get("yes",[]); cents=True
+    if n is None: n=ob.get("no",[]); cents=True
+    yb=parse_levels(y,cents); nb=parse_levels(n,cents)
+    if not yb or not nb: raise ValueError("Order book missing one or both bid sides")
+    ybid=max(p for p,q in yb); nbid=max(p for p,q in nb)
+    yask=1-nbid; nask=1-ybid
+    yd=sum(q for p,q in sorted(yb,reverse=True)[:5]); nd=sum(q for p,q in sorted(nb,reverse=True)[:5])
+    total=yd+nd
+    imb=(yd-nd)/total if total else 0.0
+    return {"yes_bid":ybid,"yes_ask":yask,"no_bid":nbid,"no_ask":nask,
+            "yes_spread":max(0,yask-ybid),"no_spread":max(0,nask-nbid),
+            "yes_depth5":yd,"no_depth5":nd,"imbalance":imb}
+
+
+def get_spot():
+    data=request_json(COINBASE,timeout=6)
+    return float(data["price"]),"Coinbase BTC-USD ticker"
+
+
+def add_event(ticker,severity,kind,message,payload=None):
+    ts=time.time(); event={"ts":ts,"time":datetime.fromtimestamp(ts,timezone.utc).strftime("%H:%M:%S UTC"),"ticker":ticker,"severity":severity,"type":kind,"message":message}
+    with db() as c:
+        c.execute("INSERT INTO events(ts,ticker,severity,event_type,message,payload_json) VALUES(?,?,?,?,?,?)",
+                  (ts,ticker,severity,kind,message,json.dumps(payload or {})))
+    with lock:
+        latest["events"]=[event]+latest.get("events",[])[:49]
+    log(f"{severity} {kind} {ticker or ''} {message}")
+    notify(event)
+
+
+def post_json(url,body):
+    data=json.dumps(body).encode()
+    req=urllib.request.Request(url,data=data,headers={"Content-Type":"application/json","User-Agent":USER_AGENT},method="POST")
+    with urllib.request.urlopen(req,timeout=8) as r: return r.status
+
+
+def notify(event):
+    # Notifications are opt-in; the configured ntfy topic is not contacted until enabled.
+    msg=f"{event['severity']} | {event['type']}\n{event['ticker'] or ''}\n{event['message']}"
+    if NTFY_ENABLED and NTFY_TOPIC:
+        try:
+            req=urllib.request.Request("https://ntfy.sh/"+urllib.parse.quote(NTFY_TOPIC,safe=""),data=msg.encode(),headers={"Title":"KXBTC15M Command Center","Priority":"3"},method="POST")
+            urllib.request.urlopen(req,timeout=8).close()
+        except Exception as e: log(f"ntfy delivery failed: {e}")
+    if DISCORD_WEBHOOK:
+        try: post_json(DISCORD_WEBHOOK,{"content":msg[:1900]})
+        except Exception as e: log(f"Discord delivery failed: {e}")
+    if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
+        try: post_json(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",{"chat_id":TELEGRAM_CHAT_ID,"text":msg})
+        except Exception as e: log(f"Telegram delivery failed: {e}")
+
+
+def evaluate(market,book,spot,seconds_left):
+    ticker=market["ticker"]; now=time.time()
+    features={"mid_yes":(book["yes_bid"]+book["yes_ask"])/2,
+              "mid_no":(book["no_bid"]+book["no_ask"])/2,
+              "spread_yes_c":round(book["yes_spread"]*100,2),
+              "spread_no_c":round(book["no_spread"]*100,2),
+              "depth_imbalance":round(book["imbalance"],3),
+              "depth_ratio":round(book["yes_depth5"]/(book["no_depth5"] or 1),3),
+              "seconds_left":round(seconds_left,1)}
+    price_history.append((now,ticker,features["mid_yes"],features["mid_no"],book["imbalance"]))
+    recent=[x for x in price_history if x[1]==ticker and now-x[0]<=60]
+    events=[]
+    if book["yes_spread"]>=0.08 or book["no_spread"]>=0.08:
+        events.append(("WARNING","WIDE_SPREAD",f"Spread elevated: UP {features['spread_yes_c']:.1f}c / DOWN {features['spread_no_c']:.1f}c."))
+    if abs(book["imbalance"])>=0.65:
+        direction="UP-side" if book["imbalance"]>0 else "DOWN-side"
+        events.append(("INFO","DEPTH_IMBALANCE",f"Top-five-level displayed depth is skewed toward {direction} (imbalance {book['imbalance']:+.2f}); not a probability or trade signal."))
+    if len(recent)>=2:
+        old=recent[0]
+        move=features["mid_yes"]-old[2]
+        if abs(move)>=0.03:
+            events.append(("INFO","PRICE_VELOCITY",f"UP midpoint moved {move*100:+.1f}c over {now-old[0]:.0f}s; watch-only, not an entry recommendation."))
+    for sev,kind,msg in events:
+        key=f"{ticker}:{kind}:{msg[:24]}"
+        if now-last_alert_at.get(key,0)>60:
+            last_alert_at[key]=now; add_event(ticker,sev,kind,msg,features)
+    return features
+
+
+def poll_once():
+    global latest
+    try:
+        m=get_market()
+        if not m:
+            with lock: latest.update(status="waiting",updated_at=utc_now(),market=None,book=None,errors=[])
+            return
+        ticker=m["ticker"]; seconds=max(0,m["_close_ts"]-time.time())
+        book=get_book(ticker)
+        try: spot,source=get_spot(); spot_status="ok"
+        except Exception as e: spot=None; source=None; spot_status=f"unavailable: {e}"
+        features=evaluate(m,book,spot,seconds)
+        ts=time.time()
+        with db() as c:
+            c.execute("""INSERT INTO snapshots(ts,ticker,seconds_left,yes_bid,yes_ask,no_bid,no_ask,yes_spread,no_spread,yes_depth5,no_depth5,imbalance,spot_usd,spot_source,status)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",(ts,ticker,seconds,book['yes_bid'],book['yes_ask'],book['no_bid'],book['no_ask'],book['yes_spread'],book['no_spread'],book['yes_depth5'],book['no_depth5'],book['imbalance'],spot,source,"ok"))
+        market_view={"ticker":ticker,"title":m.get("title"),"open_time":m.get("open_time"),"close_time":m.get("close_time"),"seconds_left":seconds}
+        with lock:
+            latest.update(status="live",updated_at=utc_now(),market=market_view,book=book,spot={"price":spot,"source":source,"status":spot_status},features=features,errors=[])
+    except Exception as e:
+        msg=f"{type(e).__name__}: {e}"
+        with lock:
+            latest.update(status="degraded",updated_at=utc_now(),errors=[msg])
+        log("poll error "+msg)
+        add_event(None,"WARNING","DATA_ERROR",msg)
+
+
+def history_payload():
+    with db() as c:
+        rows=c.execute("SELECT ts,ticker,yes_bid,yes_ask,no_bid,no_ask,imbalance,spot_usd FROM snapshots ORDER BY ts DESC LIMIT 120").fetchall()
+    return [dict(ts=r[0],ticker=r[1],yes_bid=r[2],yes_ask=r[3],no_bid=r[4],no_ask=r[5],imbalance=r[6],spot=r[7]) for r in reversed(rows)]
+
+HTML=r'''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KXBTC15M Command Center</title><style>
+:root{color-scheme:dark;--bg:#090d12;--panel:#111923;--line:#263443;--muted:#8ea0b2;--text:#e8f0f7;--green:#53d69a;--red:#ff6675;--amber:#e9b75b;--cyan:#69c8e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#132131 0,#090d12 55%);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif}.wrap{max-width:1600px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.brand{font-size:19px;font-weight:750;letter-spacing:.08em}.sub{color:var(--muted);font-size:11px;letter-spacing:.14em;margin-top:4px}.status{border:1px solid var(--line);border-radius:20px;padding:8px 12px;color:var(--green);font-size:12px}.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px}.panel{background:linear-gradient(145deg,#141e29,#0e151e);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0;box-shadow:0 10px 30px #0003}.wide{grid-column:span 2}.full{grid-column:1/-1}.label{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}.big{font-size:30px;font-weight:750;margin:8px 0}.value{font-size:20px;font-weight:700}.muted{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.cyan{color:var(--cyan)}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #26344388}.row:last-child{border:0}.ticker{font-size:17px;font-weight:700;overflow-wrap:anywhere}.bars{height:9px;background:#263443;border-radius:9px;overflow:hidden;margin-top:10px}.fill{height:100%;background:linear-gradient(90deg,#329b78,#7ae3b3)}.event{padding:10px 0;border-bottom:1px solid #26344388}.event:last-child{border:0}.pill{font-size:10px;border:1px solid var(--line);border-radius:12px;padding:3px 7px;color:var(--muted)}canvas{width:100%;height:170px;display:block}.foot{color:var(--muted);font-size:11px;line-height:1.5;margin:14px 2px}.mono{font-family:ui-monospace,monospace}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}}@media(max-width:560px){.wrap{padding:10px}.grid{grid-template-columns:1fr}.wide,.full{grid-column:span 1}.top{align-items:flex-start;flex-direction:column}}
+</style></head><body><div class="wrap"><div class="top"><div><div class="brand">KXBTC15M <span class="cyan">//</span> INTELLIGENCE TERMINAL</div><div class="sub">READ-ONLY MARKET SURVEILLANCE · EVIDENCE-GATED · NO AUTO-TRADING</div></div><div class="status" id="status">CONNECTING</div></div><div class="grid">
+<div class="panel wide"><div class="label">Active contract</div><div class="ticker" id="ticker">Waiting for open market…</div><div class="muted" id="title">Kalshi BTC 15-minute series</div><div class="row"><span class="muted">Time remaining</span><b id="countdown">—</b></div><div class="row"><span class="muted">Last update</span><span id="updated">—</span></div></div>
+<div class="panel"><div class="label">Coinbase spot reference</div><div class="big" id="spot">—</div><div class="muted" id="spotstatus">Independent reference only</div></div>
+<div class="panel"><div class="label">Market stance</div><div class="big amber">WATCH</div><div class="muted">No validated BUY rule enabled. No fabricated win probability.</div></div>
+<div class="panel"><div class="label">UP contract</div><div class="row"><span class="muted">Bid / Ask</span><b id="upba">—</b></div><div class="row"><span class="muted">Spread</span><b id="upspread">—</b></div><div class="row"><span class="muted">Top-5 depth</span><b id="updepth">—</b></div></div>
+<div class="panel"><div class="label">DOWN contract</div><div class="row"><span class="muted">Bid / Ask</span><b id="dnba">—</b></div><div class="row"><span class="muted">Spread</span><b id="dnspread">—</b></div><div class="row"><span class="muted">Top-5 depth</span><b id="dndepth">—</b></div></div>
+<div class="panel"><div class="label">Order-book pressure</div><div class="big" id="imb">—</div><div class="muted">Displayed top-five bid depth imbalance</div><div class="bars"><div class="fill" id="imbbar" style="width:50%"></div></div></div>
+<div class="panel"><div class="label">Signal discipline</div><div class="row"><span>BUY / SELL</span><b class="amber">DISABLED</b></div><div class="row"><span>SCALP / SWITCH</span><b class="amber">DISABLED</b></div><div class="row"><span>Late flips</span><b class="amber">NO DATA, NO RULE</b></div><div class="row"><span>Order execution</span><b class="green">NOT PRESENT</b></div></div>
+<div class="panel wide"><div class="label">Recent contract midpoint history</div><canvas id="chart" width="900" height="220"></canvas></div>
+<div class="panel wide"><div class="label">Live intelligence feed</div><div id="events"><div class="muted">Waiting for first observations…</div></div></div>
+<div class="panel full"><div class="label">System integrity</div><div class="row"><span class="muted">Data source</span><span>Kalshi public market/order-book endpoints + Coinbase public BTC ticker</span></div><div class="row"><span class="muted">Persistence</span><span>Local SQLite · WAL · retained snapshots and events</span></div><div class="row"><span class="muted">Decision policy</span><span>WATCH / DATA WARNING only until independently validated rules exist</span></div></div></div><div class="foot">Market data can be delayed, incomplete, or thin. Displayed order-book depth can disappear and is not proof of executed buying or selling. Coinbase spot is not the Kalshi settlement benchmark. This dashboard does not estimate settlement probability, expected value, or profitability. Refreshes automatically every 5 seconds.</div></div>
+<script>
+const $=id=>document.getElementById(id),fmt=(v,d=2)=>v==null?'—':Number(v).toFixed(d),cents=v=>v==null?'—':(v*100).toFixed(1)+'¢';
+function draw(rows){const c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);x.strokeStyle='#263443';x.lineWidth=1;for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,h*i/5);x.lineTo(w,h*i/5);x.stroke()}if(rows.length<2)return;const vals=rows.map(r=>r.yes_mid).filter(v=>v!=null);if(vals.length<2)return;let lo=Math.min(...vals)-.02,hi=Math.max(...vals)+.02;if(hi<=lo)hi=lo+.04;x.strokeStyle='#69c8e8';x.lineWidth=3;x.beginPath();let started=false;rows.forEach((r,i)=>{if(r.yes_mid==null)return;let px=i/(rows.length-1)*w,py=h-(r.yes_mid-lo)/(hi-lo)*h;if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py)});x.stroke()}
+async function refresh(){try{let s=await(await fetch('/api/state')).json();$('status').textContent=s.status.toUpperCase();$('status').style.color=s.status==='live'?'#53d69a':'#e9b75b';$('updated').textContent=s.updated_at||'—';if(s.market){$('ticker').textContent=s.market.ticker;$('title').textContent=s.market.title||'Kalshi BTC 15-minute market';let sec=Math.max(0,s.market.seconds_left||0);$('countdown').textContent=Math.floor(sec/60)+'m '+Math.floor(sec%60)+'s'}if(s.spot){$('spot').textContent=s.spot.price?'$'+Number(s.spot.price).toLocaleString('en-US',{maximumFractionDigits:2}):'—';$('spotstatus').textContent=s.spot.status||s.spot.source||'—'}if(s.book){let b=s.book;$('upba').textContent=cents(b.yes_bid)+' / '+cents(b.yes_ask);$('upspread').textContent=cents(b.yes_spread);$('updepth').textContent=fmt(b.yes_depth5,0);$('dnba').textContent=cents(b.no_bid)+' / '+cents(b.no_ask);$('dnspread').textContent=cents(b.no_spread);$('dndepth').textContent=fmt(b.no_depth5,0);$('imb').textContent=(b.imbalance>0?'+':'')+fmt(b.imbalance,3);$('imb').className='big '+(b.imbalance>=0?'green':'red');$('imbbar').style.width=((b.imbalance+1)*50)+'%'}let e=s.events||[];$('events').innerHTML=e.length?e.slice(0,12).map(v=>`<div class="event"><div style="display:flex;justify-content:space-between;gap:8px"><b>${v.type}</b><span class="pill">${v.time} · ${v.severity}</span></div><div class="muted">${v.message}</div></div>`).join(''):'<div class="muted">No anomalies detected in the latest observations.</div>';let h=await(await fetch('/api/history')).json();draw(h.map(r=>({...r,yes_mid:(r.yes_bid+r.yes_ask)/2})));}catch(e){$('status').textContent='CONNECTION ERROR'}}refresh();setInterval(refresh,5000);
+</script></body></html>'''
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path=="/": body=HTML.encode(); ctype="text/html; charset=utf-8"
+        elif self.path=="/api/state":
+            with lock: data=dict(latest); data["events"]=list(latest.get("events",[]))
+            body=json.dumps(data).encode(); ctype="application/json"
+        elif self.path=="/api/history": body=json.dumps(history_payload()).encode(); ctype="application/json"
+        elif self.path=="/health": body=b'{"ok":true}'; ctype="application/json"
+        else: self.send_error(404); return
+        self.send_response(200); self.send_header("Content-Type",ctype); self.send_header("Content-Length",str(len(body))); self.send_header("Cache-Control","no-store"); self.end_headers(); self.wfile.write(body)
+    def log_message(self,*args): pass
+
+
+def poll_loop():
+    while True:
+        start=time.time(); poll_once(); time.sleep(max(0.5,POLL_SECONDS-(time.time()-start)))
+
+
+def main():
+    init_db()
+    server=ThreadingHTTPServer((HTTP_HOST,HTTP_PORT),Handler)
+    threading.Thread(target=poll_loop,daemon=True,name="market-poller").start()
+    log(f"Dashboard listening on http://{HTTP_HOST}:{HTTP_PORT}; poll={POLL_SECONDS}s; database={DB_PATH}")
+    try: server.serve_forever()
+    except KeyboardInterrupt: log("shutdown requested")
+    finally: server.server_close()
+
+if __name__=="__main__": main()

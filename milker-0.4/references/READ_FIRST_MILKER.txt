@@ -1,0 +1,15 @@
+QUANTUM COMPUTING MILKER — Codex Handoff (2026-12-12)
+
+FIRST: paste the complete QUANTUM_COMPUTING_MILKER_CODEX_MASTER_PROMPT.md into Codex and attach/upload this ZIP to its working environment if possible. Ask Codex to inspect the existing workspace BEFORE replacing or rebuilding anything.
+
+CONTENTS:
+- Master prompt for the upgraded Milker project
+- Prior 22 MB all-in-one archive: legacy command center code + research + older handoff
+- v0.3 COMPLETE CODEX HANDOFF archive: 13 original UI references (not v0.3 Python engine)
+- Available v0.3 README / AUDIT / offline HTML replay and desktop/mobile screenshots
+- Two new Milker concept art references; FIRST is preferred starting layout
+
+IMPORTANT LIMITATION:
+The files in this handoff do NOT establish that the actual runnable v0.3 engine/source tree is present. The original all-in-one archive contains an earlier command center engine. Codex must check the real existing workspace for latest v0.3 source. If absent, explicitly report and bridge that gap using inspected actual sources. The concept images contain fictional sample values, NOT actual price, P&L or uptime data. No live order authorization is provided.
+
+The 100-window replay / 5-live-window tests are requirements to complete and truthfully report, not evidence already performed.

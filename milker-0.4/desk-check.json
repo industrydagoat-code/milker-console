@@ -1,0 +1,92 @@
+{
+  "frames": 718,
+  "calls": {
+    "SCOUT": 7,
+    "BUY": 20,
+    "CAUTION": 10,
+    "PROFIT": 9,
+    "REVERSAL": 14,
+    "EXIT": 20,
+    "WARNING": 1,
+    "HOLD": 4
+  },
+  "desk": {
+    "BTC": {
+      "n": 5,
+      "wins": 1,
+      "net": -37,
+      "position": null
+    },
+    "XRP": {
+      "n": 5,
+      "wins": 2,
+      "net": -17,
+      "position": null
+    },
+    "ETH": {
+      "n": 5,
+      "wins": 1,
+      "net": -24,
+      "position": null
+    },
+    "SOL": {
+      "n": 5,
+      "wins": 2,
+      "net": -12,
+      "position": null
+    }
+  },
+  "wallets": [
+    {
+      "name": "Thing 1",
+      "role": "Combo trend",
+      "pnl": 0,
+      "trades": 0,
+      "studyScore": [
+        3,
+        5
+      ],
+      "position": null,
+      "volume": 0
+    },
+    {
+      "name": "Thing 2",
+      "role": "Momentum scalp",
+      "pnl": -135,
+      "trades": 20,
+      "studyScore": null,
+      "position": null,
+      "volume": 0
+    },
+    {
+      "name": "Thing 3",
+      "role": "Reversal scalp",
+      "pnl": -176,
+      "trades": 20,
+      "studyScore": null,
+      "position": null,
+      "volume": 0
+    },
+    {
+      "name": "Thing 4",
+      "role": "Combo impulse",
+      "pnl": 0,
+      "trades": 0,
+      "studyScore": [
+        3,
+        5
+      ],
+      "position": null,
+      "volume": 0
+    },
+    {
+      "name": "$10 Challenge",
+      "role": "Volume mission",
+      "pnl": -42,
+      "trades": 18,
+      "studyScore": null,
+      "position": null,
+      "volume": 1141
+    }
+  ]
+}

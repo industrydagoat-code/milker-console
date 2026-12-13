@@ -1,0 +1,12 @@
+[Unit]
+Description=Milker paper service with optional chat boards
+After=network-online.target
+[Service]
+ExecStart=%h/.milker-chat/bin/python %h/Milker-Chat.zip --local
+Environment=PATH=%h/.milker-chat/bin
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

@@ -1,0 +1,36 @@
+test_confined_routes (test_alerts.Notifications.test_confined_routes) ... ok
+test_dedup (test_alerts.Notifications.test_dedup) ... ok
+test_disabled (test_alerts.Notifications.test_disabled) ... ok
+test_external_format_and_quiet (test_alerts.Notifications.test_external_format_and_quiet) ... ok
+test_affordability_and_idempotency (test_challenge_bonus_ledger.ChallengeTests.test_affordability_and_idempotency) ... ok
+test_banks_full_balance_awards_once (test_challenge_bonus_ledger.ChallengeTests.test_banks_full_balance_awards_once) ... ok
+test_persistence (test_challenge_bonus_ledger.ChallengeTests.test_persistence) ... ok
+test_wait_until_open_positions_close (test_challenge_bonus_ledger.ChallengeTests.test_wait_until_open_positions_close) ... ok
+test_encrypted_backup (test_extended.Extended.test_encrypted_backup) ... ok
+test_experiment (test_extended.Extended.test_experiment) ... ok
+test_pending_no_leak (test_extended.Extended.test_pending_no_leak) ... ok
+test_restart_service (test_extended.Extended.test_restart_service) ... ok
+test_all_series (test_milker.Cases.test_all_series) ... ok
+test_bars (test_milker.Cases.test_bars) ... ok
+test_book (test_milker.Cases.test_book) ... ok
+test_causality_and_ownership (test_milker.Cases.test_causality_and_ownership) ... ok
+test_challenge (test_milker.Cases.test_challenge) ... ok
+test_entry (test_milker.Cases.test_entry) ... ok
+test_fee_cost (test_milker.Cases.test_fee_cost) ... ok
+test_fractional (test_milker.Cases.test_fractional) ... ok
+test_history_coverage (test_milker.Cases.test_history_coverage) ... ok
+test_migration (test_milker.Cases.test_migration) ... ok
+test_quiet (test_milker.Cases.test_quiet) ... ok
+test_recovery (test_milker.Cases.test_recovery) ... ok
+test_recovery_db (test_milker.Cases.test_recovery_db) ... ok
+test_rollback (test_milker.Cases.test_rollback) ... ok
+test_settle (test_milker.Cases.test_settle) ... ok
+test_stale_expired (test_milker.Cases.test_stale_expired) ... ok
+test_tape_and_dedup (test_milker.Cases.test_tape_and_dedup) ... ok
+test_transport (test_milker.Cases.test_transport) ... ok
+test_websocket (test_milker.Cases.test_websocket) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.465s
+
+OK

@@ -1,0 +1,117 @@
+{
+ "21:00:00": {
+  "assets": {
+   "BTC": {
+    "accepted": 136,
+    "gap_seconds": 34.1
+   },
+   "XRP": {
+    "accepted": 133,
+    "gap_seconds": 60.4
+   },
+   "ETH": {
+    "accepted": 140,
+    "gap_seconds": 28.0
+   },
+   "SOL": {
+    "accepted": 140,
+    "gap_seconds": 28.0
+   }
+  },
+  "all_four": 132,
+  "scans": 145,
+  "elapsed": true
+ },
+ "21:15:00": {
+  "assets": {
+   "BTC": {
+    "accepted": 127,
+    "gap_seconds": 63.6
+   },
+   "XRP": {
+    "accepted": 131,
+    "gap_seconds": 56.0
+   },
+   "ETH": {
+    "accepted": 132,
+    "gap_seconds": 52.5
+   },
+   "SOL": {
+    "accepted": 135,
+    "gap_seconds": 33.2
+   }
+  },
+  "all_four": 127,
+  "scans": 143,
+  "elapsed": true
+ },
+ "21:30:00": {
+  "assets": {
+   "BTC": {
+    "accepted": 123,
+    "gap_seconds": 78.4
+   },
+   "XRP": {
+    "accepted": 116,
+    "gap_seconds": 123.8
+   },
+   "ETH": {
+    "accepted": 117,
+    "gap_seconds": 101.4
+   },
+   "SOL": {
+    "accepted": 118,
+    "gap_seconds": 101.4
+   }
+  },
+  "all_four": 114,
+  "scans": 139,
+  "elapsed": true
+ },
+ "21:45:00": {
+  "assets": {
+   "BTC": {
+    "accepted": 130,
+    "gap_seconds": 46.3
+   },
+   "XRP": {
+    "accepted": 119,
+    "gap_seconds": 107.5
+   },
+   "ETH": {
+    "accepted": 125,
+    "gap_seconds": 60.2
+   },
+   "SOL": {
+    "accepted": 116,
+    "gap_seconds": 150.6
+   }
+  },
+  "all_four": 111,
+  "scans": 142,
+  "elapsed": true
+ },
+ "22:00:00": {
+  "assets": {
+   "BTC": {
+    "accepted": 138,
+    "gap_seconds": 27.6
+   },
+   "XRP": {
+    "accepted": 130,
+    "gap_seconds": 65.3
+   },
+   "ETH": {
+    "accepted": 132,
+    "gap_seconds": 54.7
+   },
+   "SOL": {
+    "accepted": 136,
+    "gap_seconds": 27.6
+   }
+  },
+  "all_four": 130,
+  "scans": 143,
+  "elapsed": true
+ }
+}

@@ -1,0 +1,754 @@
+{
+ "begin": 1797109200,
+ "end": 1797113700,
+ "policies": [
+  "auto",
+  "assigned",
+  "frozen"
+ ],
+ "status": "Five sampled windows",
+ "windows": {
+  "1797109200": {
+   "frames": 145,
+   "synchronized": 132,
+   "assets": {
+    "BTC": 136,
+    "XRP": 133,
+    "ETH": 140,
+    "SOL": 140
+   }
+  },
+  "1797110100": {
+   "frames": 143,
+   "synchronized": 127,
+   "assets": {
+    "BTC": 127,
+    "XRP": 131,
+    "ETH": 132,
+    "SOL": 135
+   }
+  },
+  "1797111000": {
+   "frames": 139,
+   "synchronized": 114,
+   "assets": {
+    "BTC": 123,
+    "XRP": 116,
+    "ETH": 117,
+    "SOL": 118
+   }
+  },
+  "1797111900": {
+   "frames": 142,
+   "synchronized": 111,
+   "assets": {
+    "BTC": 130,
+    "XRP": 119,
+    "ETH": 125,
+    "SOL": 116
+   }
+  },
+  "1797112800": {
+   "frames": 143,
+   "synchronized": 130,
+   "assets": {
+    "BTC": 138,
+    "XRP": 130,
+    "ETH": 132,
+    "SOL": 136
+   }
+  }
+ },
+ "last": 1797113735.2522902,
+ "results": {
+  "auto": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 211,
+     "WATCH": 5,
+     "PROPOSE": 18,
+     "BUY": 18,
+     "HOLD": 276,
+     "SELL": 18,
+     "REJECT": 195,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 4,
+     "ETH": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -140,
+    "fees": 67,
+    "available": 860,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 140,
+    "recovery_actions": 37
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 198,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "HOLD": 344,
+     "SELL": 18,
+     "REJECT": 136,
+     "SCORE": 5,
+     "SETTLE": 2
+    },
+    "choices": {
+     "SOL": 4,
+     "ETH": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -127,
+    "fees": 71,
+    "available": 873,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 127,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 428,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "SELL": 20,
+     "HOLD": 142,
+     "REJECT": 108,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 1,
+     "XRP": 2,
+     "ETH": 1,
+     "BTC": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     2,
+     2
+    ],
+    "hits": 4,
+    "n": 5,
+    "net": -228,
+    "fees": 78,
+    "available": 772,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 228,
+    "recovery_actions": 150
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 326,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "HOLD": 266,
+     "SELL": 20,
+     "REJECT": 86,
+     "SCORE": 5
+    },
+    "choices": {
+     "XRP": 2,
+     "SOL": 2,
+     "BTC": 1
+    },
+    "UP": [
+     0,
+     1
+    ],
+    "DOWN": [
+     2,
+     4
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -128,
+    "fees": 76,
+    "available": 872,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 128,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 216,
+     "WATCH": 5,
+     "PROPOSE": 18,
+     "BUY": 18,
+     "HOLD": 276,
+     "SELL": 18,
+     "REJECT": 190,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 3,
+     "ETH": 1,
+     "BTC": 1
+    },
+    "UP": [
+     1,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -42,
+    "fees": 67,
+    "available": 958,
+    "banked": 0,
+    "volume": 1141,
+    "credit": 0,
+    "open": null,
+    "drawdown": 85,
+    "recovery_actions": 0
+   }
+  ],
+  "assigned": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 261,
+     "WATCH": 5,
+     "PROPOSE": 17,
+     "BUY": 17,
+     "HOLD": 274,
+     "SELL": 16,
+     "REJECT": 149,
+     "SCORE": 5,
+     "SETTLE": 1
+    },
+    "choices": {
+     "BTC": 2,
+     "XRP": 1,
+     "ETH": 1,
+     "SOL": 1
+    },
+    "UP": [
+     1,
+     1
+    ],
+    "DOWN": [
+     2,
+     4
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -89,
+    "fees": 63,
+    "available": 911,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 99,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 406,
+     "WATCH": 5,
+     "PROPOSE": 19,
+     "BUY": 19,
+     "HOLD": 192,
+     "SELL": 19,
+     "REJECT": 82,
+     "SCORE": 5
+    },
+    "choices": {
+     "XRP": 2,
+     "ETH": 1,
+     "SOL": 1,
+     "BTC": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -151,
+    "fees": 76,
+    "available": 849,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 151,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 496,
+     "WATCH": 5,
+     "PROPOSE": 17,
+     "BUY": 17,
+     "HOLD": 177,
+     "SELL": 17,
+     "REJECT": 11,
+     "SCORE": 5
+    },
+    "choices": {
+     "ETH": 2,
+     "SOL": 1,
+     "BTC": 1,
+     "XRP": 1
+    },
+    "UP": [
+     1,
+     2
+    ],
+    "DOWN": [
+     0,
+     3
+    ],
+    "hits": 1,
+    "n": 5,
+    "net": -103,
+    "fees": 64,
+    "available": 897,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 103,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 374,
+     "WATCH": 5,
+     "PROPOSE": 19,
+     "BUY": 19,
+     "SELL": 18,
+     "HOLD": 284,
+     "REJECT": 22,
+     "SCORE": 5,
+     "SETTLE": 1
+    },
+    "choices": {
+     "SOL": 2,
+     "BTC": 1,
+     "XRP": 1,
+     "ETH": 1
+    },
+    "UP": [
+     1,
+     2
+    ],
+    "DOWN": [
+     1,
+     3
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -70,
+    "fees": 68,
+    "available": 930,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 70,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 267,
+     "WATCH": 5,
+     "PROPOSE": 17,
+     "BUY": 17,
+     "HOLD": 305,
+     "SELL": 16,
+     "REJECT": 112,
+     "SCORE": 5,
+     "SETTLE": 1
+    },
+    "choices": {
+     "BTC": 2,
+     "XRP": 1,
+     "ETH": 1,
+     "SOL": 1
+    },
+    "UP": [
+     1,
+     2
+    ],
+    "DOWN": [
+     1,
+     3
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -85,
+    "fees": 63,
+    "available": 915,
+    "banked": 0,
+    "volume": 991,
+    "credit": 0,
+    "open": null,
+    "drawdown": 98,
+    "recovery_actions": 0
+   }
+  ],
+  "frozen": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 211,
+     "WATCH": 5,
+     "PROPOSE": 18,
+     "BUY": 18,
+     "HOLD": 276,
+     "SELL": 18,
+     "REJECT": 195,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 4,
+     "ETH": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -140,
+    "fees": 67,
+    "available": 860,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 140,
+    "recovery_actions": 37
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 198,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "HOLD": 344,
+     "SELL": 18,
+     "REJECT": 136,
+     "SCORE": 5,
+     "SETTLE": 2
+    },
+    "choices": {
+     "SOL": 4,
+     "ETH": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 3,
+    "n": 5,
+    "net": -127,
+    "fees": 71,
+    "available": 873,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 127,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 428,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "SELL": 20,
+     "HOLD": 142,
+     "REJECT": 108,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 1,
+     "XRP": 2,
+     "ETH": 1,
+     "BTC": 1
+    },
+    "UP": [
+     2,
+     3
+    ],
+    "DOWN": [
+     2,
+     2
+    ],
+    "hits": 4,
+    "n": 5,
+    "net": -228,
+    "fees": 78,
+    "available": 772,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 228,
+    "recovery_actions": 150
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 326,
+     "WATCH": 5,
+     "PROPOSE": 20,
+     "BUY": 20,
+     "HOLD": 266,
+     "SELL": 20,
+     "REJECT": 86,
+     "SCORE": 5
+    },
+    "choices": {
+     "XRP": 2,
+     "SOL": 2,
+     "BTC": 1
+    },
+    "UP": [
+     0,
+     1
+    ],
+    "DOWN": [
+     2,
+     4
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -128,
+    "fees": 76,
+    "available": 872,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 128,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 216,
+     "WATCH": 5,
+     "PROPOSE": 18,
+     "BUY": 18,
+     "HOLD": 276,
+     "SELL": 18,
+     "REJECT": 190,
+     "SCORE": 5
+    },
+    "choices": {
+     "SOL": 3,
+     "ETH": 1,
+     "BTC": 1
+    },
+    "UP": [
+     1,
+     3
+    ],
+    "DOWN": [
+     1,
+     2
+    ],
+    "hits": 2,
+    "n": 5,
+    "net": -42,
+    "fees": 67,
+    "available": 958,
+    "banked": 0,
+    "volume": 1141,
+    "credit": 0,
+    "open": null,
+    "drawdown": 85,
+    "recovery_actions": 0
+   }
+  ]
+ },
+ "pending": [],
+ "coverage": {
+  "21:00:00": {
+   "assets": {
+    "BTC": {
+     "accepted": 136,
+     "gap_seconds": 34.1
+    },
+    "XRP": {
+     "accepted": 133,
+     "gap_seconds": 60.4
+    },
+    "ETH": {
+     "accepted": 140,
+     "gap_seconds": 28.0
+    },
+    "SOL": {
+     "accepted": 140,
+     "gap_seconds": 28.0
+    }
+   },
+   "all_four": 132,
+   "scans": 145,
+   "elapsed": true
+  },
+  "21:15:00": {
+   "assets": {
+    "BTC": {
+     "accepted": 127,
+     "gap_seconds": 63.6
+    },
+    "XRP": {
+     "accepted": 131,
+     "gap_seconds": 56.0
+    },
+    "ETH": {
+     "accepted": 132,
+     "gap_seconds": 52.5
+    },
+    "SOL": {
+     "accepted": 135,
+     "gap_seconds": 33.2
+    }
+   },
+   "all_four": 127,
+   "scans": 143,
+   "elapsed": true
+  },
+  "21:30:00": {
+   "assets": {
+    "BTC": {
+     "accepted": 123,
+     "gap_seconds": 78.4
+    },
+    "XRP": {
+     "accepted": 116,
+     "gap_seconds": 123.8
+    },
+    "ETH": {
+     "accepted": 117,
+     "gap_seconds": 101.4
+    },
+    "SOL": {
+     "accepted": 118,
+     "gap_seconds": 101.4
+    }
+   },
+   "all_four": 114,
+   "scans": 139,
+   "elapsed": true
+  },
+  "21:45:00": {
+   "assets": {
+    "BTC": {
+     "accepted": 130,
+     "gap_seconds": 46.3
+    },
+    "XRP": {
+     "accepted": 119,
+     "gap_seconds": 107.5
+    },
+    "ETH": {
+     "accepted": 125,
+     "gap_seconds": 60.2
+    },
+    "SOL": {
+     "accepted": 116,
+     "gap_seconds": 150.6
+    }
+   },
+   "all_four": 111,
+   "scans": 142,
+   "elapsed": true
+  },
+  "22:00:00": {
+   "assets": {
+    "BTC": {
+     "accepted": 138,
+     "gap_seconds": 27.6
+    },
+    "XRP": {
+     "accepted": 130,
+     "gap_seconds": 65.3
+    },
+    "ETH": {
+     "accepted": 132,
+     "gap_seconds": 54.7
+    },
+    "SOL": {
+     "accepted": 136,
+     "gap_seconds": 27.6
+    }
+   },
+   "all_four": 130,
+   "scans": 143,
+   "elapsed": true
+  }
+ },
+ "finalized": 20,
+ "notes": "recovery_actions counts wallet-state event labels, including changes in cash during open positions. Actual entry route is position.mode."
+}

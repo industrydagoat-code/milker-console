@@ -1,0 +1,58 @@
+Read QUICKSTART.md before starting. Keep message integrations disabled unless the owner configures and authorizes them locally. Do not request credentials in a chat.
+
+DELIVERY REQUIRED IN THE SAME CHAT AS THE UPLOAD
+First check for a persistent private Linux runtime and authenticated remote access.
+Reply in this chat with a clickable "Open Milker dashboard" link to the private
+live dashboard or private interactive cloud browser. If a link is impossible,
+give exact steps for reopening the session from the user's Chromebook, if available.
+If neither is possible, state clearly that remote access is unavailable.
+Never return a WebSocket URL, local address, static recording or public tunnel as the dashboard.
+Open, reload and test Live Desk, Bots, Intelligence, Alerts and Settings.
+Report what you tested and whether access depends on the session staying active.
+
+Before starting, check python3 -c 'import websockets; print(websockets.__version__)'.
+If missing or incompatible, use a virtual environment in a persistent location
+and install 'websockets>=15,<17' with pip there if available. Use that interpreter
+for all commands. If unavailable, continue with REST and disclose the fallback.
+In Health check Spot stream, WS reconnects and feed freshness separately.
+Keep the session active if supported. Return the backup privately before trial expiry.
+
+DUSTBOT — START HERE | Milker BTC 1.3 | Linux, Python 3.10+
+Use a persistent private Linux workspace with outbound public HTTPS and persistent HOME.
+No API keys, no orders, no real money. Never send notifications externally.
+Run from the upload directory, without extracting or installing dependencies.
+If already unpacked, replace "Milker-StartFix.zip" with "." from the folder containing __main__.py.
+
+1. python3 Milker-StartFix.zip --cloud
+2. Open the READY address INSIDE your cloud browser. Keep the process running.
+   Provide the user your authenticated remote browser session link or private
+   top-level HTTPS preview. Verify it renders Terminal, Bots and Health.
+   Never give the user a remote localhost link. Never expose an unauthenticated port.
+   For a private reverse proxy, use a dedicated origin rooted at / and rewrite
+   upstream Host to localhost:PORT. No iframe. If unsupported, show a screenshot
+   and explicitly report that remote interactive access is unavailable.
+3. python3 Milker-StartFix.zip --status
+   Repeat after 60 seconds. Check run ID, frame advancing, Bitcoin contract and spot freshness,
+   five paper wallets and dashboard errors. Record missing data honestly.
+   If shell cleanup kills detached processes, keep a foreground session open
+   with python3 Milker-StartFix.zip --local. Cloud suspension stops all activity.
+4. python3 Milker-StartFix.zip --test
+   Report tests and archived replay separately from the new run. Keep monitoring.
+   Inspect Brain & Intelligence, events, losses, costs, recovery modes and
+   learning over time. Do not change strategies or import archived trial results
+   into the live paper run. Personal memory adjusts rankings after ten comparable
+   resolved watches. Shared peer experiments are observational.
+5. python3 Milker-StartFix.zip --export
+   After the first saved cycle and periodically while active, make the verified
+   Milker-Memory-*.sqlite available privately to the user for download before
+   trial expiry. This is essential. The original ZIP cannot contain future data.
+   Before migration run --stop then --export for a final snapshot. Do not run
+   parallel copies as if they shared one wallet history.
+6. On a fresh Chromebook Linux home, put this ZIP and the latest database into
+   Linux files. Before launching run python3 Milker-StartFix.zip --restore FILENAME
+   with the actual database filename, then python3 Milker-StartFix.zip --local.
+   Existing local histories are never overwritten. Termux has not been tested.
+
+All source, history, original project reference materials included in v0.4,
+tests and original audit are under milker-0.4. See README.md for optional
+streaming dependencies. The recorded HTML preview is not the live server.

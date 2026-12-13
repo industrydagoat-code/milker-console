@@ -1,0 +1,100 @@
+Waiting 0 Starting [] [('BTC', 0, 0, {}), ('XRP', 0, 0, {}), ('ETH', 0, 0, {}), ('SOL', 0, 0, {})]
+Waiting 6 Coinbase matches [] [('BTC', 1, 0, {}), ('XRP', 1, 0, {}), ('ETH', 1, 0, {}), ('SOL', 1, 0, {})]
+Waiting 12 Coinbase matches [] [('BTC', 3, 0, {'spot': 'stale ticker'}), ('XRP', 3, 0, {}), ('ETH', 3, 0, {'spot': 'stale ticker'}), ('SOL', 3, 0, {})]
+Waiting 18 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 3, 0, {'spot': 'stale ticker'}), ('XRP', 3, 0, {}), ('ETH', 3, 0, {'spot': 'stale ticker'}), ('SOL', 3, 0, {})]
+Waiting 24 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 100, {'spot': 'stale ticker'}), ('XRP', 4, 100, {}), ('ETH', 4, 100, {'spot': 'stale ticker'}), ('SOL', 4, 100, {})]
+Waiting 30 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 36 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 42 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 48 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 54 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 60 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 66 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+Waiting 72 Coinbase matches ['BTC', 'XRP', 'ETH', 'SOL'] [('BTC', 4, 120, {'spot': 'stale ticker'}), ('XRP', 4, 120, {}), ('ETH', 4, 120, {'spot': 'stale ticker'}), ('SOL', 4, 120, {})]
+QUANTUM COMPUTING MILKER
+MULTI-MARKET INTELLIGENCE   /   15 MIN
+PAPER ONLY · eb0f7a44561e
+● 4/4 LIVE · Health
+Terminal
+Bots
+Brain & Intelligence
+Alerts
+Settings
+Milker Classic
+Milker Command Center
+Milker Fusion
+Dark
+Light
+Quantum
+Milker X
+₿
+BTC
+$48,142.36
+● LIVE
+X
+XRP
+$0.7858
+● LIVE
+◆
+ETH
+$1,472.94
+● LIVE
+≋
+SOL
+$57.96
+● LIVE
+Alerts · 17
+⠿Market vitals
+•••
+↗
+−
+BTC
+/ USD
+● LIVE
+$48,142.36
+Coinbase · WS 15:32:40
+12:20
+Strike reference
+$48,184.43
+Spot gap
+−$42.07
+UP ASK
+33¢
+Bid 32¢
+DOWN ASK
+68¢
+Bid 67¢
+KXBTC15M-26DEC121045-45
+Spread
+1¢
+Top 5 size · UP / DOWN
+32356 / 22269
+UP midpoint · ¢
+32.5¢
+Market price · model unvalidated
+⠿Spot · USD
+Dual View
+•••
+↗
+−
+BTC / USD
+1m
+5m
+15m
+1h
+Ticks
+Customize 
+Captured classic-quantum 1536 1536 []
+Captured dual-chromebook 1366 1366 []
+Captured command-milker-x 1366 1366 []
+Captured fusion-light 1366 1366 []
+Captured classic-dark 1366 1366 []
+Captured tablet 800 800 []
+Captured phone 390 390 []
+Captured small 360 360 []
+Captured Bots-phone 390 390 []
+Captured bots 1440 1440 []
+Captured Brain-phone 390 390 []
+Captured Alerts-phone 390 390 []
+Captured Settings-phone 390 390 []
+Browser checks passed 133.0.6943.0

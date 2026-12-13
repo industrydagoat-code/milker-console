@@ -1,0 +1,84 @@
+QUANTUM COMPUTING MILKER
+MULTI-MARKET INTELLIGENCE   /   15 MIN
+FROZEN · PAPER ONLY · 686daceca629
+Frozen capture
+Terminal
+Bots
+Brain & Intelligence
+Alerts
+Settings
+Milker Classic
+Milker Command Center
+Milker Fusion
+Dark
+Light
+Quantum
+Milker X
+₿
+BTC
+$47,785.44
+● CAPTURE
+X
+XRP
+$0.7819
+● CAPTURE
+◆
+ETH
+$1,463.82
+● CAPTURE
+≋
+SOL
+$57.66
+● CAPTURE
+Alerts · 31
+⠿Market vitals
+•••
+↗
+−
+BTC
+/ USD
+● CAPTURE
+$47,785.44
+Coinbase · WS 19:58:20
+01:39
+Strike reference
+$47,743.64
+Spot gap
++$41.80
+UP ASK
+94¢
+Bid 93.9¢
+DOWN ASK
+6.1¢
+Bid 6¢
+KXBTC15M-26DEC121500-00
+Spread
+0.1¢
+Top 5 size · UP / DOWN
+4587 / 2951
+UP midpoint · ¢
+93.95¢
+Market price · model unvalidated
+⠿Spot · USD
+Dual View
+•••
+↗
+−
+BTC / USD
+1m
+5m
+1
+Captured classic-quantum 1536 1536 []
+Captured dual-chromebook 1366 1366 []
+Captured command-milker-x 1366 1366 []
+Captured fusion-light 1366 1366 []
+Captured classic-dark 1366 1366 []
+Captured tablet 800 800 []
+Captured phone 390 390 []
+Captured small 360 360 []
+Captured Bots-phone 390 390 []
+Captured bots 1440 1440 []
+Captured Brain-phone 390 390 []
+Captured Alerts-phone 390 390 []
+Captured Settings-phone 390 390 []
+Browser checks passed 133.0.6943.0

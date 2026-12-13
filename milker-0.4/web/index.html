@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Quantum Computing Milker · Research Terminal</title
+  ><link rel="icon" type="image/svg+xml" href="/mascot.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <body>
+    <header>
+      <div class="mast">
+        <img src="/mascot.svg" alt="Milk carton with sunglasses" />
+        <div class="brand">
+          <strong>QUANTUM COMPUTING <em>MILKER</em></strong
+          ><small>BITCOIN RESEARCH &nbsp; / &nbsp; 15 MIN</small>
+        </div>
+        <span class="grow"></span>
+        <div class="badge" id="run"></div>
+        <button id="speak" onclick="toggleVoice()">Sound pending</button>
+        <button id="health" onclick="health()">Connecting</button>
+      </div>
+      <nav id="nav"></nav>
+      <div id="strip"></div>
+    </header>
+    <main id="main"></main>
+    <footer id="foot"></footer>
+    <dialog id="modal">
+      <div class="top">
+        <strong id="title"></strong><button onclick="closeModal()">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <script src="/charts.js"></script>
+    <script src="/voice.js"></script>
+    <script src="/home.js"></script>
+    <script src="/ui.js"></script>
+  </body>
+</html>

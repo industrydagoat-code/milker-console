@@ -1,0 +1,2052 @@
+{
+ "results": {
+  "auto": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 704,
+     "WATCH": 100,
+     "REJECT": 1080,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 17,
+     "BTC": 30,
+     "XRP": 25
+    },
+    "UP": [
+     39,
+     51
+    ],
+    "DOWN": [
+     27,
+     49
+    ],
+    "hits": 66,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 679,
+     "WATCH": 100,
+     "REJECT": 1105,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 17,
+     "BTC": 30,
+     "XRP": 25
+    },
+    "UP": [
+     39,
+     51
+    ],
+    "DOWN": [
+     27,
+     49
+    ],
+    "hits": 66,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 727,
+     "WATCH": 100,
+     "REJECT": 1057,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 18,
+     "BTC": 27,
+     "XRP": 27
+    },
+    "UP": [
+     39,
+     53
+    ],
+    "DOWN": [
+     25,
+     47
+    ],
+    "hits": 64,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   }
+  ],
+  "assigned": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 1013,
+     "WATCH": 100,
+     "REJECT": 771,
+     "SCORE": 100
+    },
+    "choices": {
+     "BTC": 25,
+     "XRP": 25,
+     "ETH": 25,
+     "SOL": 25
+    },
+    "UP": [
+     36,
+     57
+    ],
+    "DOWN": [
+     22,
+     43
+    ],
+    "hits": 58,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 956,
+     "WATCH": 100,
+     "REJECT": 828,
+     "SCORE": 100
+    },
+    "choices": {
+     "XRP": 25,
+     "ETH": 25,
+     "SOL": 25,
+     "BTC": 25
+    },
+    "UP": [
+     35,
+     55
+    ],
+    "DOWN": [
+     23,
+     45
+    ],
+    "hits": 58,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 1055,
+     "WATCH": 100,
+     "REJECT": 729,
+     "SCORE": 100
+    },
+    "choices": {
+     "BTC": 25,
+     "XRP": 25,
+     "ETH": 25,
+     "SOL": 25
+    },
+    "UP": [
+     37,
+     59
+    ],
+    "DOWN": [
+     21,
+     41
+    ],
+    "hits": 58,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   }
+  ],
+  "frozen": [
+   {
+    "bot": "Thing 1",
+    "actions": {
+     "SKIP": 704,
+     "WATCH": 100,
+     "REJECT": 1080,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 17,
+     "BTC": 30,
+     "XRP": 25
+    },
+    "UP": [
+     39,
+     51
+    ],
+    "DOWN": [
+     27,
+     49
+    ],
+    "hits": 66,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 2",
+    "actions": {
+     "SKIP": 679,
+     "WATCH": 100,
+     "REJECT": 1105,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 17,
+     "BTC": 30,
+     "XRP": 25
+    },
+    "UP": [
+     39,
+     51
+    ],
+    "DOWN": [
+     27,
+     49
+    ],
+    "hits": 66,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 3",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "Thing 4",
+    "actions": {
+     "SKIP": 1784
+    },
+    "choices": {},
+    "UP": [
+     0,
+     0
+    ],
+    "DOWN": [
+     0,
+     0
+    ],
+    "hits": 0,
+    "n": 0,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   },
+   {
+    "bot": "$10 Challenge",
+    "actions": {
+     "SKIP": 727,
+     "WATCH": 100,
+     "REJECT": 1057,
+     "SCORE": 100
+    },
+    "choices": {
+     "SOL": 28,
+     "ETH": 18,
+     "BTC": 28,
+     "XRP": 26
+    },
+    "UP": [
+     39,
+     53
+    ],
+    "DOWN": [
+     25,
+     47
+    ],
+    "hits": 64,
+    "n": 100,
+    "net": 0,
+    "fees": 0,
+    "available": 1000,
+    "banked": 0,
+    "volume": 0,
+    "credit": 0,
+    "open": null,
+    "drawdown": 0,
+    "recovery_actions": 0
+   }
+  ]
+ },
+ "windows": {
+  "1797071400": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797076800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797080400": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797075900": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797087600": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797070500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 12
+  },
+  "1797077700": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797072300": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797082200": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797084900": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 12
+  },
+  "1797073200": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797074100": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797084000": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797083100": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797078600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797086700": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797081300": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797079500": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 12
+  },
+  "1797085800": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797075000": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797052500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797062400": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797053400": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797058800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797055200": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797054300": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797067800": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 12
+  },
+  "1797066900": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 12
+  },
+  "1797060600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797061500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797057900": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797064200": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797066000": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 12,
+   "SOL": 14
+  },
+  "1797057000": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797069600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797059700": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797068700": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797065100": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 12
+  },
+  "1797056100": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797063300": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797051600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797034500": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797049800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797035400": {
+   "BTC": 12,
+   "XRP": 12,
+   "ETH": 13,
+   "SOL": 12
+  },
+  "1797048900": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797044400": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797037200": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797039900": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797039000": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797040800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797043500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797047100": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797045300": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797041700": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797048000": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797038100": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797036300": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797042600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797050700": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797046200": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797016500": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797021900": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797032700": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797020100": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797019200": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797026400": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797018300": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797022800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797031800": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797028200": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 13
+  },
+  "1797023700": {
+   "BTC": 12,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 12
+  },
+  "1797033600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 12,
+   "SOL": 13
+  },
+  "1797030900": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797029100": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797017400": {
+   "BTC": 13,
+   "XRP": 11,
+   "ETH": 12,
+   "SOL": 12
+  },
+  "1797027300": {
+   "BTC": 12,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 14
+  },
+  "1797025500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797024600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797030000": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 12
+  },
+  "1797021000": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797010200": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 13
+  },
+  "1797009300": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797014700": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797006600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797003000": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797011100": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797013800": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1796998500": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 13,
+   "SOL": 14
+  },
+  "1797007500": {
+   "BTC": 14,
+   "XRP": 12,
+   "ETH": 14,
+   "SOL": 12
+  },
+  "1797001200": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797008400": {
+   "BTC": 13,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1796999400": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 12
+  },
+  "1797005700": {
+   "BTC": 14,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797004800": {
+   "BTC": 13,
+   "XRP": 12,
+   "ETH": 12,
+   "SOL": 12
+  },
+  "1797000300": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 12,
+   "SOL": 12
+  },
+  "1797003900": {
+   "BTC": 14,
+   "XRP": 11,
+   "ETH": 14,
+   "SOL": 14
+  },
+  "1797012900": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797015600": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 13
+  },
+  "1797002100": {
+   "BTC": 13,
+   "XRP": 13,
+   "ETH": 13,
+   "SOL": 13
+  },
+  "1797012000": {
+   "BTC": 14,
+   "XRP": 14,
+   "ETH": 14,
+   "SOL": 14
+  }
+ },
+ "excluded": [
+  [
+   "KXBTC15M-26DEC120800-00",
+   1797080340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC121000-00",
+   1797087540,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120830-30",
+   1797082140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120915-15",
+   1797084840,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120600-00",
+   1797073140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120930-30",
+   1797085740,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120300-00",
+   1797062340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120100-00",
+   1797055140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120430-30",
+   1797067740,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120415-15",
+   1797066840,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120330-30",
+   1797064140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120400-00",
+   1797065940,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC120130-30",
+   1797056940,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111915-15",
+   1797034440,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111930-30",
+   1797035280,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111930-30",
+   1797035340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC112030-30",
+   1797038940,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111515-15",
+   1797020040,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111700-00",
+   1797026340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111730-30",
+   1797028140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111615-15",
+   1797023580,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111615-15",
+   1797023640,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111815-15",
+   1797030840,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111430-30",
+   1797017340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111715-15",
+   1797027180,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111715-15",
+   1797027240,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111230-30",
+   1797010140,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111215-15",
+   1797009240,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111030-30",
+   1797002940,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111245-45",
+   1797011040,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111200-00",
+   1797008340,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111100-00",
+   1797004740,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC110945-45",
+   1797000240,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111315-15",
+   1797012840,
+   "invalid book"
+  ],
+  [
+   "KXBTC15M-26DEC111015-15",
+   1797002040,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120800-00",
+   1797080280,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120800-00",
+   1797080340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120715-15",
+   1797077580,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120715-15",
+   1797077640,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC121000-00",
+   1797087540,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120745-45",
+   1797079380,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120745-45",
+   1797079440,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120600-00",
+   1797073140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120630-30",
+   1797074940,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120915-15",
+   1797084840,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120530-30",
+   1797071280,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120530-30",
+   1797071340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120045-45",
+   1797054240,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120430-30",
+   1797067680,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120430-30",
+   1797067740,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120345-45",
+   1797064980,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120345-45",
+   1797065040,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120030-30",
+   1797053340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120300-00",
+   1797062280,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120300-00",
+   1797062340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120415-15",
+   1797066780,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120415-15",
+   1797066840,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120100-00",
+   1797055080,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120100-00",
+   1797055140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120115-15",
+   1797055980,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC120115-15",
+   1797056040,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC112245-45",
+   1797047040,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC112345-45",
+   1797050640,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111930-30",
+   1797035280,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111930-30",
+   1797035340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC112115-15",
+   1797041640,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC112000-00",
+   1797037140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111945-45",
+   1797036240,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC112030-30",
+   1797038940,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111430-30",
+   1797017220,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111430-30",
+   1797017280,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111430-30",
+   1797017340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111415-15",
+   1797016440,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111500-00",
+   1797019140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111730-30",
+   1797028140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111545-45",
+   1797021780,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111445-45",
+   1797018240,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111615-15",
+   1797023640,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111715-15",
+   1797027240,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111245-45",
+   1797011040,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111145-45",
+   1797007380,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111145-45",
+   1797007440,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111315-15",
+   1797012840,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111100-00",
+   1797004680,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111100-00",
+   1797004740,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111230-30",
+   1797010140,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC110930-30",
+   1796999340,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111330-30",
+   1797013740,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111045-45",
+   1797003720,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111045-45",
+   1797003780,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111045-45",
+   1797003840,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC110945-45",
+   1797000240,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111115-15",
+   1797005640,
+   "invalid book"
+  ],
+  [
+   "KXXRP15M-26DEC111015-15",
+   1797002040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120800-00",
+   1797080340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120830-30",
+   1797082140,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120915-15",
+   1797084780,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120915-15",
+   1797084840,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120600-00",
+   1797073140,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120745-45",
+   1797079440,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120630-30",
+   1797074940,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120330-30",
+   1797064140,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120115-15",
+   1797056040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120100-00",
+   1797055140,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120345-45",
+   1797065040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120215-15",
+   1797059640,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120415-15",
+   1797066840,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120400-00",
+   1797065880,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120400-00",
+   1797065940,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120130-30",
+   1797056940,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120300-00",
+   1797062340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC120430-30",
+   1797067740,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111930-30",
+   1797035340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC112030-30",
+   1797038940,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC112200-00",
+   1797044340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC112245-45",
+   1797047040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111615-15",
+   1797023580,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111615-15",
+   1797023640,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111730-30",
+   1797028080,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111730-30",
+   1797028140,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111900-00",
+   1797033480,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111900-00",
+   1797033540,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111700-00",
+   1797026340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111715-15",
+   1797027180,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111715-15",
+   1797027240,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111515-15",
+   1797020040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111430-30",
+   1797017280,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111430-30",
+   1797017340,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111215-15",
+   1797009240,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111130-30",
+   1797006540,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111015-15",
+   1797002040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC110945-45",
+   1797000180,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC110945-45",
+   1797000240,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111245-45",
+   1797011040,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111030-30",
+   1797002940,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111100-00",
+   1797004680,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111100-00",
+   1797004740,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC110915-15",
+   1796998440,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111230-30",
+   1797010080,
+   "invalid book"
+  ],
+  [
+   "KXETH15M-26DEC111230-30",
+   1797010140,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC121000-00",
+   1797087540,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120515-15",
+   1797070380,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120515-15",
+   1797070440,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120915-15",
+   1797084780,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120915-15",
+   1797084840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120645-45",
+   1797075840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120830-30",
+   1797082140,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120745-45",
+   1797079380,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120745-45",
+   1797079440,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120800-00",
+   1797080340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120630-30",
+   1797074940,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120215-15",
+   1797059640,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120030-30",
+   1797053340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120100-00",
+   1797055140,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120430-30",
+   1797067680,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120430-30",
+   1797067740,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120300-00",
+   1797062340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120345-45",
+   1797064980,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120345-45",
+   1797065040,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120115-15",
+   1797056040,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120415-15",
+   1797066780,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC120415-15",
+   1797066840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC112245-45",
+   1797047040,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC112345-45",
+   1797050640,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC112315-15",
+   1797048840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111930-30",
+   1797035280,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111930-30",
+   1797035340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC112030-30",
+   1797038940,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111600-00",
+   1797022740,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111730-30",
+   1797028140,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111615-15",
+   1797023580,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111615-15",
+   1797023640,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111700-00",
+   1797026340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111815-15",
+   1797030840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111645-45",
+   1797025440,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111900-00",
+   1797033540,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111800-00",
+   1797029880,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111800-00",
+   1797029940,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111430-30",
+   1797017280,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111430-30",
+   1797017340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111400-00",
+   1797015540,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111230-30",
+   1797010140,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111345-45",
+   1797014640,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111200-00",
+   1797008340,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111015-15",
+   1797002040,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111145-45",
+   1797007380,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111145-45",
+   1797007440,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111100-00",
+   1797004680,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111100-00",
+   1797004740,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111245-45",
+   1797011040,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC110945-45",
+   1797000180,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC110945-45",
+   1797000240,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC111315-15",
+   1797012840,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC110930-30",
+   1796999280,
+   "invalid book"
+  ],
+  [
+   "KXSOL15M-26DEC110930-30",
+   1796999340,
+   "invalid book"
+  ]
+ ],
+ "seconds": 0.6469395669998903
+}
