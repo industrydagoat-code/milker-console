@@ -65,8 +65,18 @@ def execution(x, ticker):
     if x["ticker"] != ticker or not x["trade_id"]:
         raise ValueError("print identity")
     side = x.get("taker_outcome_side") or x.get("taker_side")
+    book_side = x.get("taker_book_side")
+    if book_side is not None:
+        if book_side not in ("bid", "ask"):
+            raise ValueError("unknown book side")
+        book_outcome = "yes" if book_side == "bid" else "no"
+        if side is not None and side != book_outcome:
+            raise ValueError("conflicting taker direction")
+        side = book_outcome
     if side not in ("yes", "no"):
         raise ValueError("unknown exposure")
+    if book_side is None:
+        book_side = "bid" if side == "yes" else "ask"
     p = mills(x[side + "_price_dollars"])
     if not 0 < p < 1000:
         raise ValueError("invalid price")
@@ -75,8 +85,11 @@ def execution(x, ticker):
         ticker=ticker,
         ts=ts(x["created_time"]),
         side=int(side == "no"),
+        outcome_side=side,
+        book_side=book_side,
         p=p,
         q=number(x["count_fp"]),
+        notional=p * number(x["count_fp"]) / 1000,
     )
 
 

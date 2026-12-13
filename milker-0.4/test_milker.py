@@ -105,6 +105,33 @@ class Cases(unittest.TestCase):
         )
         p = execution(raw, "test")
         self.assertEqual(dollars(p), 1000)
+        self.assertEqual(p["outcome_side"], "no")
+        self.assertEqual(p["book_side"], "ask")
+        self.assertEqual(p["notional"], 1000)
+        book_side_print = execution(
+            {
+                "ticker": "test",
+                "trade_id": "two",
+                "taker_book_side": "bid",
+                "yes_price_dollars": ".4",
+                "count_fp": "3",
+                "created_time": "1970-01-01T00:18:20Z",
+            },
+            "test",
+        )
+        self.assertEqual(book_side_print["outcome_side"], "yes")
+        self.assertEqual(book_side_print["side"], 0)
+        self.assertEqual(book_side_print["notional"], 1.2)
+        with self.assertRaises(ValueError):
+            execution(
+                raw | {"taker_book_side": "sideways"},
+                "test",
+            )
+        with self.assertRaises(ValueError):
+            execution(
+                raw | {"taker_book_side": "bid"},
+                "test",
+            )
         with self.assertRaises(ValueError):
             execution(raw, "different")
         store = Store(self.path)

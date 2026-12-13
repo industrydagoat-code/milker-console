@@ -180,8 +180,8 @@ const printOutcome = (d) =>
   d == null
     ? "—"
     : d
-      ? '<b class="dn">NO · DOWN</b>'
-      : '<b class="up">YES · UP</b>';
+      ? '<b class="dn">TAKER NO · DOWN exposure</b>'
+      : '<b class="up">TAKER YES · UP exposure</b>';
 function toast(s) {
   $("toast").textContent = s;
   $("toast").hidden = false;
@@ -337,9 +337,9 @@ function tape(a) {
   let q = quote(a),
     z = D.markets[a];
   return `<div class="bar">${tag(a)} ${badge(a)}</div>
- <p>Kalshi executions · reported taker outcome; no buyer identity or buy/sell action ${now()-z.tapeTime>20?"· Waiting for recent trades":""}</p>
+ <p>Live Kalshi trade prints · taker exposure, not order-book quotes ${now()-z.tapeTime>20?"· Waiting for recent trades":""}</p>
  ${table(
-   ["UTC", "Outcome", "Price · rough implied %", "Qty", "Price × qty"],
+   ["UTC", "Taker exposure", "Trade price · implied %", "Contracts", "Price × quantity"],
    z.prints
      .slice(0, 7)
      .map((v, i) =>
@@ -349,7 +349,7 @@ function tape(a) {
        ),
      ),
  )}
- <small>Price × quantity is a pre-fee notional, not a fee or verified trader spend. Implied % is a rough price indicator, not a forecast.</small>
+ <small>Price × quantity is gross contract notional, not verified trader spend or fees. Kalshi’s public print reports taker exposure, not whether the taker bought YES or sold NO (or bought NO or sold YES). Implied % is price-based, not a forecast.</small>
  ${z.prints.length ? "" : empty(esc(z.errors.tape || "No recent trades observed"))}
  <button onclick="preview()">Paper trading cost preview</button>`;
 }
@@ -358,12 +358,12 @@ function printInfo(a, i) {
     cost = (v.p * v.q) / 1000;
   modal(
     "Observed execution · " + a,
-    row("Reported taker outcome", printOutcome(v.side)) +
-      row("Execution price · rough implied probability", `${ct(v.p)} · ~${(v.p / 10).toFixed(1)}%`) +
+    row("Reported taker exposure", printOutcome(v.side)) +
+    row("Trade price · price-implied percentage", `${ct(v.p)} · ~${(v.p / 10).toFixed(1)}%`) +
       row("Contracts", v.q) +
-      row("Price × quantity, before fees", usd(cost)) +
+    row("Gross contract notional · price × quantity", usd(cost)) +
       pretty(v) +
-      "The public print reports outcome side, price and quantity. It does not identify a person or establish whether the taker bought or sold. Price × quantity is not a fee or necessarily the trader's spend. The implied percentage is only a rough price-based indicator, not a forecast.",
+    "The public print reports the taker's YES/NO exposure, price and quantity. Kalshi's public trade record does not distinguish equivalent order actions (buy YES vs sell NO; buy NO vs sell YES), and it does not identify a trader. Price × quantity is gross contract notional, not verified net spend or fees. The price-implied percentage is not a forecast.",
   );
 }
 function whales() {
